@@ -1,0 +1,64 @@
+
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timestamps()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'ls -ltr'
+            }
+        }
+
+        stage('Build and Test') {
+            agent {
+                docker {
+                    image 'python:3.14-slim'
+                    reuseNode true
+                }
+            }
+
+            steps {
+                sh '''
+                    python --version
+
+                    python -m venv .venv
+                    . .venv/bin/activate
+
+                    pip install -r requirements-dev.txt
+
+                    python -m pytest -v --cov=app --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml
+                '''
+            }
+
+            post {
+                always {
+                    junit 'test-results.xml'
+                }
+            }
+        }
+
+        stage('Archive Coverage Report') {
+            steps {
+                archiveArtifacts artifacts: 'coverage.xml'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline Successful!'
+        }
+
+        failure {
+            echo 'CI Pipeline Failed!'
+        }
+    }
+}
+
