@@ -10,7 +10,7 @@ def home():
             <title>Hello World</title>
         </head>
         <body>
-            <h1>Hello World!</h1>
+            <h1>Lavanya</h1>
             <p>Lavanya'a first cicd application is running!</p>
         </body>
     </html>
