@@ -69,6 +69,11 @@ stage('Quality Gate') {
         }
     }
 }
+stage('Build Docker Image') {
+    steps {
+        sh 'docker build -t hello-world-app:${BUILD_NUMBER} .'
+    }
+}
 }
 
     post {
