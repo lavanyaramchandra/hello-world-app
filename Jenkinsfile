@@ -50,6 +50,19 @@ pipeline {
             }
         }
     }
+     
+stage('Static Code Analysis') {
+    steps {
+        script {
+            def scannerHome = tool 'SonarScanner'
+
+            withSonarQubeEnv('SonarQube') {
+                sh "${scannerHome}/bin/sonar-scanner"
+            }
+        }
+    }
+}
+
 
     post {
         success {
