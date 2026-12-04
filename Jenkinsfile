@@ -49,7 +49,7 @@ pipeline {
                 archiveArtifacts artifacts: 'coverage.xml'
             }
         }
-    }
+    
      
 stage('Static Code Analysis') {
     steps {
@@ -62,7 +62,7 @@ stage('Static Code Analysis') {
         }
     }
 }
-
+}
 
     post {
         success {
