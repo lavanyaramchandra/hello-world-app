@@ -119,7 +119,7 @@ stage('Deploy to EC2') {
             docker run -d \
                 --name hello-world-container \
                 --restart unless-stopped \
-                -p 127.0.0.1:8081:8080 \
+                -p 8081:8080 \
                 ${ECR_REGISTRY}/${ECR_REPOSITORY}:${BUILD_NUMBER}
         '''
     }
