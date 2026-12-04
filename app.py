@@ -11,7 +11,7 @@ def home():
         </head>
         <body>
             <h1>Hello World!</h1>
-            <p>My first application is running!</p>
+            <p>Lavanya'a first cicd application is running!</p>
         </body>
     </html>
     """
